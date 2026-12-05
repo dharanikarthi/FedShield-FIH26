@@ -1,0 +1,239 @@
+{
+ "calibration": {
+  "bands": [
+   {
+    "band": "0-10%",
+    "n": 17957,
+    "predicted": 0.0239,
+    "observed": 0.0033
+   },
+   {
+    "band": "10-20%",
+    "n": 363,
+    "predicted": 0.1359,
+    "observed": 0.0083
+   },
+   {
+    "band": "20-30%",
+    "n": 127,
+    "predicted": 0.2477,
+    "observed": 0.0394
+   },
+   {
+    "band": "30-40%",
+    "n": 77,
+    "predicted": 0.3457,
+    "observed": 0.026
+   },
+   {
+    "band": "40-50%",
+    "n": 57,
+    "predicted": 0.443,
+    "observed": 0.1053
+   },
+   {
+    "band": "50-60%",
+    "n": 38,
+    "predicted": 0.5516,
+    "observed": 0.1053
+   },
+   {
+    "band": "60-70%",
+    "n": 39,
+    "predicted": 0.6418,
+    "observed": 0.1795
+   },
+   {
+    "band": "70-80%",
+    "n": 36,
+    "predicted": 0.7503,
+    "observed": 0.3056
+   },
+   {
+    "band": "80-90%",
+    "n": 65,
+    "predicted": 0.857,
+    "observed": 0.7231
+   },
+   {
+    "band": "90-100%",
+    "n": 458,
+    "predicted": 0.9692,
+    "observed": 0.8537
+   }
+  ],
+  "ece": 0.0311,
+  "note": "Scores rank well but are not probabilities (class weighting inflates them). Use the risk tier, or calibrate per bank before quoting a score as a probability."
+ },
+ "drift": {
+  "Bank-A": {
+   "score_psi": 0.0014,
+   "network_vs_bank_psi": 0.0002,
+   "features": {
+    "bidir_ratio": 0.0012,
+    "n_cp": 0.0012,
+    "reg_cp_rare": 0.0009
+   },
+   "status": "stable"
+  },
+  "Bank-B": {
+   "score_psi": 0.0015,
+   "network_vs_bank_psi": 0.0006,
+   "features": {
+    "bidir_ratio": 0.0014,
+    "n_cp": 0.0015,
+    "reg_cp_rare": 0.0011
+   },
+   "status": "stable"
+  },
+  "Bank-C": {
+   "score_psi": 0.0031,
+   "network_vs_bank_psi": 0.0004,
+   "features": {
+    "bidir_ratio": 0.0026,
+    "n_cp": 0.0025,
+    "reg_cp_rare": 0.0036
+   },
+   "status": "stable"
+  }
+ },
+ "releases": {
+  "rule": "release only if no bank's validation AUC-PR drops > 0.01 below its best released version",
+  "versions": [
+   {
+    "round": 25,
+    "val": {
+     "Bank-A": 0.825,
+     "Bank-B": 0.7925,
+     "Bank-C": 0.7158
+    },
+    "decision": "release",
+    "regressions": {}
+   },
+   {
+    "round": 50,
+    "val": {
+     "Bank-A": 0.8241,
+     "Bank-B": 0.8127,
+     "Bank-C": 0.7514
+    },
+    "decision": "release",
+    "regressions": {}
+   },
+   {
+    "round": 75,
+    "val": {
+     "Bank-A": 0.8211,
+     "Bank-B": 0.8125,
+     "Bank-C": 0.775
+    },
+    "decision": "release",
+    "regressions": {}
+   },
+   {
+    "round": 100,
+    "val": {
+     "Bank-A": 0.8137,
+     "Bank-B": 0.8093,
+     "Bank-C": 0.756
+    },
+    "decision": "hold (keep round 75)",
+    "regressions": {
+     "Bank-A": 0.0114,
+     "Bank-C": 0.0191
+    }
+   },
+   {
+    "round": 125,
+    "val": {
+     "Bank-A": 0.8068,
+     "Bank-B": 0.8115,
+     "Bank-C": 0.7574
+    },
+    "decision": "hold (keep round 75)",
+    "regressions": {
+     "Bank-A": 0.0183,
+     "Bank-C": 0.0176
+    }
+   },
+   {
+    "round": 150,
+    "val": {
+     "Bank-A": 0.7987,
+     "Bank-B": 0.8218,
+     "Bank-C": 0.7514
+    },
+    "decision": "hold (keep round 75)",
+    "regressions": {
+     "Bank-A": 0.0263,
+     "Bank-C": 0.0236
+    }
+   },
+   {
+    "round": 175,
+    "val": {
+     "Bank-A": 0.7988,
+     "Bank-B": 0.8171,
+     "Bank-C": 0.7609
+    },
+    "decision": "hold (keep round 75)",
+    "regressions": {
+     "Bank-A": 0.0262,
+     "Bank-C": 0.0141
+    }
+   },
+   {
+    "round": 200,
+    "val": {
+     "Bank-A": 0.806,
+     "Bank-B": 0.8103,
+     "Bank-C": 0.7685
+    },
+    "decision": "hold (keep round 75)",
+    "regressions": {
+     "Bank-A": 0.019
+    }
+   },
+   {
+    "round": 225,
+    "val": {
+     "Bank-A": 0.8097,
+     "Bank-B": 0.8132,
+     "Bank-C": 0.7617
+    },
+    "decision": "hold (keep round 75)",
+    "regressions": {
+     "Bank-A": 0.0154,
+     "Bank-C": 0.0134
+    }
+   },
+   {
+    "round": 250,
+    "val": {
+     "Bank-A": 0.8163,
+     "Bank-B": 0.8141,
+     "Bank-C": 0.7644
+    },
+    "decision": "hold (keep round 75)",
+    "regressions": {
+     "Bank-C": 0.0107
+    }
+   }
+  ],
+  "live_round": 75,
+  "test_check": {
+   "75": {
+    "overall": 0.7667,
+    "Bank-A": 0.7301,
+    "Bank-B": 0.7786,
+    "Bank-C": 0.798
+   },
+   "250": {
+    "overall": 0.7793,
+    "Bank-A": 0.7404,
+    "Bank-B": 0.8036,
+    "Bank-C": 0.7944
+   }
+  }
+ }
+}

@@ -1,0 +1,52 @@
+.venv/
+Datasets/
+work/
+__pycache__/
+*.pyc
+node_modules/
+ui/dist/
+.env
+
+# data and derived artefacts (licensed competition data; GBs)
+FedShield Outputs/
+results/submission/
+*.parquet
+*.pkl
+# confidential / third-party material, kept local only
+NFPC Features.pdf
+benchmark.ipynb
+# local tooling and chat transcripts
+chat_history/
+.claude/
+ui/.vercel/
+.vercel/
+.pytest_cache/
+
+# machine-specific root CAs for docker builds
+docker/certs/*.crt
+
+# deploy bundle (derived from competition data)
+deploy/
+*.zip
+
+# confidential sample models / schemas: NEVER commit or deploy
+confidential/
+
+# large third-party datasets: never commit
+Dataset_*/
+*.bz2
+*.csv
+archive/
+
+# confidential reference material and raw NFPC drop: NEVER commit
+other docs/
+nfpc/
+
+# hackathon submission forms (personal contact details): keep local
+FinTech_Hackathon_*.pdf
+FinTech_Hackathon_*.pptx
+ui_test_shots/
+FedShield.pdf
+ui/tsconfig.tsbuildinfo
+demo_video/
+video/out/

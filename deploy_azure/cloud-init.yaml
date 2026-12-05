@@ -1,0 +1,35 @@
+#cloud-config
+# FedShield on an Ubuntu VM: installs Docker, builds the app from GitHub (code + v1.0.0 model bundle)
+# with hf/Dockerfile, and serves it over HTTPS (Caddy + Let's Encrypt) on the VM's Azure DNS name.
+# Restarts automatically after a reboot. Set the DNS label on the public IP before first boot.
+package_update: true
+packages:
+  - docker.io
+  - git
+write_files:
+  - path: /opt/fedshield/run.sh
+    permissions: "0755"
+    content: |
+      #!/bin/sh
+      set -e
+      cd /opt/fedshield
+      FQDN=${FQDN:-fedshield-demo.indiasouthcentral.cloudapp.azure.com}
+      rm -rf src && git clone --depth 1 https://github.com/dharanikarthi/FedShieldtd.git src
+      # host network: Docker's bridge breaks large TLS downloads on some cloud networks
+      docker build --network host --build-arg CACHEBUST="$(git -C src rev-parse HEAD)" -t fedshield -f src/hf/Dockerfile src/hf
+      SECRET=$(cat /opt/fedshield/secret 2>/dev/null || (head -c 48 /dev/urandom | base64 | tr -d '\n' | tee /opt/fedshield/secret))
+      CKEY=$(cat /opt/fedshield/consortium_key 2>/dev/null || (head -c 32 /dev/urandom | base64 | tr -d '\n' | tee /opt/fedshield/consortium_key))
+      docker rm -f fedshield caddy 2>/dev/null || true
+      # optional FIH26 serving files (not in git or the release; copied to the VM by hand): /opt/fedshield/fih26/{serve,contract}
+      FIH=""
+      if [ -d /opt/fedshield/fih26/serve ]; then
+        chown -R 1000:1000 /opt/fedshield/fih26
+        FIH="-v /opt/fedshield/fih26/serve:/app/work/fih26 -v /opt/fedshield/fih26/contract:/app/fih26_contract:ro -e FEDSHIELD_FIH26_CONTRACT=/app/fih26_contract"
+      fi
+      docker run -d --name fedshield --restart unless-stopped -p 127.0.0.1:7860:7860 $FIH -e FEDSHIELD_SECRET="$SECRET" -e FEDSHIELD_CONSORTIUM_KEY="$CKEY" -e FEDSHIELD_ENV=production fedshield
+      docker volume create caddy_data >/dev/null
+      docker run -d --name caddy --restart unless-stopped --network host -v caddy_data:/data \
+        caddy:2 caddy reverse-proxy --from "$FQDN" --to localhost:7860
+runcmd:
+  - systemctl enable --now docker
+  - /opt/fedshield/run.sh > /var/log/fedshield-deploy.log 2>&1
