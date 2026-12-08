@@ -254,7 +254,7 @@ FedShield accepts outside lists a bank already has or can subscribe to: cyber-cr
 
 ## 🚀 Run it
 
-**Windows, one click:** double-click **`run.bat`**. It creates the Python environment, downloads the 147 MB model bundle from the [v1.0.0 release](https://github.com/dharanikarthi/FedShieldtd/releases/tag/v1.0.0) if it is missing, builds the UI and opens http://127.0.0.1:8000. Requires Python 3.10+ and Node 18+.
+**Windows, one click:** double-click **`run.bat`**. It creates the Python environment, downloads the 147 MB NFPC model bundle ([v1.0.0](https://github.com/dharanikarthi/FedShieldtd/releases/tag/v1.0.0)) and the 89 MB FIH26 network data ([fih26-data-v1](https://github.com/dharanikarthi/FedShieldtd/releases/tag/fih26-data-v1)) if they are missing, builds the UI and opens http://127.0.0.1:8000. Requires Python 3.10+ and Node 18+.
 
 **Any OS:**
 
@@ -262,6 +262,8 @@ FedShield accepts outside lists a bank already has or can subscribe to: cyber-cr
 python -m venv .venv && .venv/bin/pip install -r requirements.txt      # Windows: .venv\Scripts\pip
 curl -LO https://github.com/dharanikarthi/FedShieldtd/releases/download/v1.0.0/fedshield_work.zip
 unzip -o fedshield_work.zip                                              # creates work/ and results/
+curl -LO https://github.com/dharanikarthi/FedShieldtd/releases/download/fih26-data-v1/fih26_serving.zip
+unzip -o fih26_serving.zip                                               # FIH26 network tab: work/fih26, work/fih26_contract
 cd ui && npm ci && npm run build && cd ..
 .venv/bin/uvicorn fedshield.api.server:app --port 8000
 ```
@@ -284,6 +286,34 @@ python scripts/make_deploy_bundle.py                             # -> deploy/fed
 Set `FEDSHIELD_NFPC_DIR` to the raw dataset folder. `docker compose up --build` runs the full topology: three bank nodes that each mount only their own partition, the aggregator, Redis, Redpanda and the API.
 
 </details>
+
+### Data (not in this repo)
+
+The competition data is licensed and is **not** in git. Download it from Kaggle (you need access to each dataset):
+
+| Dataset | Kaggle | Used for |
+|---|---|---|
+| NFPC Phase-2 | `abhyudayrbih/rbih-nfpc-phase-2` | The NFPC demo (3 banks). The ready-made model bundle in the v1.0.0 release is enough to run the app |
+| FIH26 D1 core banking + labels | `rupeshrbih/fih26-d1-core-banking` | FIH26 network, mule engine |
+| FIH26 D3 digital context | `rupeshrbih/fih26-d3-digital-context` | Payment / session engine |
+| FIH26 D4 lending and deposits | `rupeshrbih/fih26-d4-lending-deposits` | Loan engine |
+| FIH26 D5 lite sample | `rupeshrbih/fih26-d5-lite-sample` | Quick test runs |
+
+**FIH26 tab.** The ready-built FIH26 network (the five banks' scores, alert queues, models and network views from our final run)
+is the [fih26-data-v1 release](https://github.com/dharanikarthi/FedShieldtd/releases/tag/fih26-data-v1); `run.bat` and the steps above fetch it, and the
+login page then opens on the FIH26 tab. To rebuild it from the raw data instead, download D1, D3 and D4, run the pipeline in
+[`fih26_pipeline/`](fih26_pipeline/README.md), then `python -m fedshield.fih26.prepare --contract <contract folder> --models <results folder> --today T5`
+and `python -m fedshield.fih26.extras` (or set `FEDSHIELD_FIH26_CONTRACT` / `FEDSHIELD_FIH26_MODELS`). Without `work/fih26/` the login page shows the NFPC demo only.
+
+### What else is in the repo
+
+| Folder | Contents |
+|---|---|
+| [`fih26_pipeline/`](fih26_pipeline/README.md) | Code behind the FIH 2026 leaderboard files and the FedShield comparison; `dev_history/` keeps every development script, run script and run log |
+| [`fih26_notebooks/`](fih26_notebooks) | The four FIH26 walkthrough notebooks (features and contract, pooled reference, local models, federated FedShield), with outputs and HTML copies |
+| [`docs/fih26/`](docs/fih26) | Data analysis, learning guide, plans, figures |
+| [`submission/`](submission) | Hackathon idea submission decks (contact details removed), the one-page PDF, and our NFPC Phase-2 submission file |
+| [`demo_video/`](demo_video) | Backup recording of the app demo |
 
 ## ☁️ Deployment
 
